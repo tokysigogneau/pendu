@@ -19,7 +19,7 @@ public class pendu {
 		
 		//This list will contains the letters used that don't figure in the goalWord
 		//we only have 10 tries so we don't need more content than that
-		String [] usedLetters  = new String [10];
+		String [] usedLetters = new String [10];
 		int usedLettersCounter = 0;
 
 		
@@ -28,10 +28,13 @@ public class pendu {
 		
 		int foundLettersCount = 0;
 		int gameTurns = 0;
+		
 		// We have 2 conditions to end the game
 		while (foundLettersCount < underscoreWord.length && gameTurns < 10 ) {
 			
 			System.out.println(Arrays.toString(underscoreWord));
+			System.out.println("Lettres déjà utilisés : ");
+			displayUsedLetters(usedLetters, usedLettersCounter);
 			System.out.println("Choisissez une lettre pour deviner le mot");
 
 			String userAnswer = ask_user.nextLine();
@@ -40,7 +43,7 @@ public class pendu {
 			if (userAnswer.length() > 1) {
 				
 				gameTurns ++;
-				System.out.println("Vous devez choisir une seule lettre");
+				System.out.println("Vous devez choisir une seule lettre, vous perdez un point !");
 				System.out.println("Nombre de tentatives restantes : " + (10 - gameTurns));
 			}
 			else { // if we have one character, we can compare with our content
@@ -51,6 +54,10 @@ public class pendu {
 				//i use this comparator similar to a boolean if empty then it's false, else it's true
 				if (underscoreWordString == "") {
 					gameTurns ++;
+					
+					//this part adds the used letter to the list when it's not among the goalWord
+					usedLetters[gameTurns-1] = userAnswer;
+					usedLettersCounter ++;
 				} else {
 					System.out.println("Bien joué !");
 				}
@@ -129,7 +136,15 @@ public class pendu {
 
 	}
 	
-	
+	public static void  displayUsedLetters(String [] usedLetters, int usedLettersCounter) {
+		for (int i = 0; i < usedLettersCounter; i ++) {
+			//Print the elements on the same line with print()
+			//i added a space for easier readability on the console
+			System.out.print(usedLetters[i] + " "); 
+
+		}
+		System.out.println(); // i need to put this or it will continue on the same line
+	}
 	
 	// this method counts the number of letters found in the word 
 	public static int CheckLettersCount(String[] word) {

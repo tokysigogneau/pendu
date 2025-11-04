@@ -16,15 +16,20 @@ public class pendu {
 		
 		//i convert the word to an array and will be used to compare the characters
 		String [] goalWord  = gameWord.split("");
+		
+		//This list will contains the letters used that don't figure in the goalWord
+		//we only have 10 tries so we don't need more content than that
+		String [] usedLetters  = new String [10];
+		int usedLettersCounter = 0;
 
 		
 		//Convert to underscore for display
 		String [] underscoreWord = ConvertWord(gameWord);
 		
-		int foundLetters = 0;
+		int foundLettersCount = 0;
 		int gameTurns = 0;
 		// We have 2 conditions to end the game
-		while (foundLetters < underscoreWord.length && gameTurns < 10 ) {
+		while (foundLettersCount < underscoreWord.length && gameTurns < 10 ) {
 			
 			System.out.println(Arrays.toString(underscoreWord));
 			System.out.println("Choisissez une lettre pour deviner le mot");
@@ -33,22 +38,36 @@ public class pendu {
 
 			//We only ask one character to the user
 			if (userAnswer.length() > 1) {
-				System.out.println("Vous devez choisir une seule lettre");
-			}
-			else {
-				underscoreWord = CheckLetter(userAnswer, goalWord, underscoreWord, foundLetters);
+				
 				gameTurns ++;
-				foundLetters = CheckLettersCount(underscoreWord);
+				System.out.println("Vous devez choisir une seule lettre");
+				System.out.println("Nombre de tentatives restantes : " + (10 - gameTurns));
+			}
+			else { // if we have one character, we can compare with our content
+				
+				//we get a String from the function so we will need to convert it to an Array again after
+				String underscoreWordString = checkLetter(userAnswer, goalWord, underscoreWord, foundLettersCount);
+				String [] underscoreWordArray = underscoreWordString.split("");
+				//i use this comparator similar to a boolean if empty then it's false, else it's true
+				if (underscoreWordString == "") {
+					gameTurns ++;
+				} else {
+					System.out.println("Bien joué !");
+				}
+				
+
+				//number of words found
+				foundLettersCount = CheckLettersCount(underscoreWord);
 				
 				System.out.println();
-				System.out.println("Vous avez trouvé " + foundLetters + " lettres");
+				System.out.println("Vous avez trouvé " + foundLettersCount + " lettres");
 				System.out.println();
 				System.out.println("Nombre de tentatives restantes : " + (10 - gameTurns));
 				System.out.println("-------------------------------------------");
 				
 				//Check if the game is finished, then congrats !
-				if (foundLetters == goalWord.length) {
-					System.out.println("Félicitation vous avez trouvé le mot: ' "+gameWord);
+				if (foundLettersCount == goalWord.length) {
+					System.out.println("Félicitation vous avez trouvé le mot: "+gameWord);
 					break;
 				}
 			}
@@ -85,8 +104,9 @@ public class pendu {
 	}
 	
 	// This method checks if the word is found inside the goal word
-	public static String [] CheckLetter(String userLetter, String [] goalWord,String [] underscoreWord, int foundLetters ) {
+	public static String checkLetter(String userLetter, String [] goalWord,String [] underscoreWord, int foundLetters ) {
 		
+		int lettersFound = 0;
 		for (int i = 0; i < goalWord.length; i++) {
 			
 			//Comparator and ignore upper/lower case
@@ -94,12 +114,22 @@ public class pendu {
 				
 				// i update the value when the answer is correct
 				underscoreWord[i] = userLetter;
+				lettersFound ++;
 				
 			}
 		}
 		
-		return underscoreWord;
+		if (lettersFound != 0) {
+			String resultCheck = Arrays.toString(underscoreWord);
+			return resultCheck;
+		} else {
+			return "";
+		}
+		
+
 	}
+	
+	
 	
 	// this method counts the number of letters found in the word 
 	public static int CheckLettersCount(String[] word) {
